@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romantic Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="bubbles-container"></div>
+
+    <div class="flower-container">
+        <svg class="flower-svg" viewBox="-60 -60 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="petal-grad" cx="50%" cy="100%" r="100%">
+                    <stop offset="0%" style="stop-color:#ff0844;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#ffb199;stop-opacity:1" />
+                </radialGradient>
+                <radialGradient id="center-grad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#f6d365;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#fda085;stop-opacity:1" />
+                </radialGradient>
+            </defs>
+
+            <g class="petals-group">
+                <path class="petal p1" d="M 0 0 C 20 -40, 30 -60, 0 -60 C -30 -60, -20 -40, 0 0" fill="url(#petal-grad)"
+                    transform="rotate(0)" />
+                <path class="petal p2" d="M 0 0 C 20 -40, 30 -60, 0 -60 C -30 -60, -20 -40, 0 0" fill="url(#petal-grad)"
+                    transform="rotate(45)" />
+                <path class="petal p3" d="M 0 0 C 20 -40, 30 -60, 0 -60 C -30 -60, -20 -40, 0 0" fill="url(#petal-grad)"
+                    transform="rotate(90)" />
+                <path class="petal p4" d="M 0 0 C 20 -40, 30 -60, 0 -60 C -30 -60, -20 -40, 0 0" fill="url(#petal-grad)"
+                    transform="rotate(135)" />
+                <path class="petal p5" d="M 0 0 C 20 -40, 30 -60, 0 -60 C -30 -60, -20 -40, 0 0" fill="url(#petal-grad)"
+                    transform="rotate(180)" />
+                <path class="petal p6" d="M 0 0 C 20 -40, 30 -60, 0 -60 C -30 -60, -20 -40, 0 0" fill="url(#petal-grad)"
+                    transform="rotate(225)" />
+                <path class="petal p7" d="M 0 0 C 20 -40, 30 -60, 0 -60 C -30 -60, -20 -40, 0 0" fill="url(#petal-grad)"
+                    transform="rotate(270)" />
+                <path class="petal p8" d="M 0 0 C 20 -40, 30 -60, 0 -60 C -30 -60, -20 -40, 0 0" fill="url(#petal-grad)"
+                    transform="rotate(315)" />
+            </g>
+
+            <circle cx="0" cy="0" r="12" fill="url(#center-grad)" class="flower-center" />
+        </svg>
+    </div>
+
+    <!-- Hidden secret message container -->
+    <div id="secret-message" class="hidden">
+        <h1 class="glow-text">
+            my love kbide dyali fatima ezzahra nti hya agla 7aja fe 7yati o nti hya aham haja andi fe
+            hade danya kola sba7 kanfi9 o kola msa kan3as 3a9li kifakar gir fik o 9albi kigawat gir be smitak , nti hya
+            9tita dyali nour 3inya o lfarha dyali o ana kanwa3dak ani andir mabjahdi bache nkalik dima marta7a ofar7ana
+            kan7ma9 3lik o kanmout 3lik o kantsata 3like 💖
+
+        </h1>
+    </div>
+
+    <!-- Small Cat Design Button -->
+    <button id="cat-btn" class="cat-button" aria-label="Secret message reveal">
+        <svg viewBox="0 0 100 100" class="cat-svg">
+            <path class="cat-body" d="M10 80 Q 50 110 90 80 L 100 10 L 70 40 Q 50 20 30 40 L 0 10 Z" fill="#ffffff" />
+            <circle cx="30" cy="55" r="6" fill="#1e272e" />
+            <circle cx="70" cy="55" r="6" fill="#1e272e" />
+            <path d="M45 65 Q 50 70 55 65" stroke="#1e272e" stroke-width="4" stroke-linecap="round" fill="none" />
+            <path d="M20 60 L 5 55 M 20 65 L 5 65 M 20 70 L 5 75 M 80 60 L 95 55 M 80 65 L 95 65 M 80 70 L 95 75"
+                stroke="#1e272e" stroke-width="2" stroke-linecap="round" fill="none" class="cat-whiskers" />
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,195 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+}
+
+#bubbles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -150px;
+    background: rgba(255, 107, 129, 0.05);
+    border: 1px solid rgba(255, 107, 129, 0.4);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 25px rgba(255, 71, 87, 0.3), inset 0 0 10px rgba(255, 255, 255, 0.2);
+    animation: floatUp linear forwards;
+    color: #ff6b81;
+    font-size: 1.5rem;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    flex-direction: column;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(0.8); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+}
+
+.flower-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    z-index: 2;
+}
+
+.flower-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 40px rgba(255, 8, 68, 0.7));
+    animation: bloom 4s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+    transform-origin: center;
+}
+
+@keyframes bloom {
+    0% { transform: scale(0) rotate(-180deg); opacity: 0; filter: drop-shadow(0 0 0px rgba(255, 8, 68, 0)); }
+    50% { filter: drop-shadow(0 0 50px rgba(255, 8, 68, 0.9)); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; filter: drop-shadow(0 0 40px rgba(255, 8, 68, 0.7)); }
+}
+
+.petal {
+    transform-origin: 0 0;
+    animation: openPetal 3s ease-out forwards;
+    opacity: 0;
+}
+
+/* Add staggered animation delay for beautiful opening */
+.p1 { animation-delay: 0.2s; }
+.p2 { animation-delay: 0.4s; }
+.p3 { animation-delay: 0.6s; }
+.p4 { animation-delay: 0.8s; }
+.p5 { animation-delay: 1.0s; }
+.p6 { animation-delay: 1.2s; }
+.p7 { animation-delay: 1.4s; }
+.p8 { animation-delay: 1.6s; }
+
+@keyframes openPetal {
+    0% { transform: scale(0) rotate(var(--angle, 0deg)); opacity: 0; }
+    100% { transform: scale(1) rotate(var(--angle, 0deg)); opacity: 1; }
+}
+
+/* Set specific angles inside css variable so we can inherit them in transform */
+.p1 { --angle: 0deg; }
+.p2 { --angle: 45deg; }
+.p3 { --angle: 90deg; }
+.p4 { --angle: 135deg; }
+.p5 { --angle: 180deg; }
+.p6 { --angle: 225deg; }
+.p7 { --angle: 270deg; }
+.p8 { --angle: 315deg; }
+
+.flower-center {
+    animation: centerPop 1s ease-out 2s forwards;
+    opacity: 0;
+    transform-origin: 0 0;
+}
+
+@keyframes centerPop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#secret-message {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(15px);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    pointer-events: none;
+}
+
+#secret-message.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.glow-text {
+    font-family: 'Dancing Script', cursive;
+    color: #fff;
+    font-size: clamp(1.5rem, 5vw, 3.5rem);
+    line-height: 1.5;
+    max-width: 90%;
+    margin: 0 auto;
+    text-shadow: 0 0 10px #ff6b81, 0 0 20px #ff6b81, 0 0 40px #ff4757, 0 0 80px #ff4757;
+    text-align: center;
+    padding: 20px;
+    animation: floatText 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatText {
+    0% { transform: translateY(-10px); text-shadow: 0 0 10px #ff6b81, 0 0 20px #ff6b81, 0 0 40px #ff4757; }
+    100% { transform: translateY(10px); text-shadow: 0 0 20px #ff6b81, 0 0 40px #ff4757, 0 0 80px #ff4757; }
+}
+
+.cat-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    padding: 15px;
+    outline: none;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 15px rgba(255, 107, 129, 0.2);
+}
+
+.cat-button:hover {
+    transform: scale(1.15) rotate(10deg);
+    background: rgba(255, 107, 129, 0.2);
+    border-color: rgba(255, 107, 129, 0.5);
+    box-shadow: 0 0 25px rgba(255, 107, 129, 0.5);
+}
+
+.cat-svg {
+    width: 45px;
+    height: 45px;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+}
+
+.cat-body {
+    transition: fill 0.3s ease;
+}
+
+.cat-whiskers {
+    opacity: 0.7;
+    transition: stroke 0.3s ease;
+}
+
+.cat-button:hover .cat-body {
+    fill: #ffb199;
+}
